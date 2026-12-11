@@ -42,6 +42,11 @@ adb -s <TV> install -r urtv-home.apk
 ```
 Each must print `Success`. If the TV asks (Play Protect), the person chooses **Install anyway**. If one fails, stop: nothing was removed.
 
+If the TV drops off Wi-Fi during a streamed install (some TVs do, right after waking), copy the file first and let the TV install it by itself:
+`adb push <file> /data/local/tmp/<file>`, compare `adb shell sha256sum /data/local/tmp/<file>` with the file's SHA-256, then
+`adb shell "setsid nohup sh -c 'pm install -r /data/local/tmp/<file> > /data/local/tmp/i.log 2>&1; rm -f /data/local/tmp/<file>' > /dev/null 2>&1 < /dev/null &"`
+and read `/data/local/tmp/i.log` until it says `Success` (reconnect if needed), then delete the log.
+
 ## 6. Optional: Xiaomi Mi Home
 
 Ask whether they want Xiaomi's Mi Home (smart home devices). Only if `adb -s <TV> shell getprop ro.product.cpu.abilist` contains `armeabi-v7a`, download these five files from `https://github.com/NatiqApplication/SakinaTV/releases/download/mi-home-2.8.0.2/` and install them together:
