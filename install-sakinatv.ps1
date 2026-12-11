@@ -59,7 +59,7 @@ Say "Connected to: $model"
 $dir = Join-Path $env:TEMP "SakinaTV-install"
 New-Item -ItemType Directory -Force $dir | Out-Null
 Get-ChildItem $dir -Filter *.apk -ErrorAction SilentlyContinue | Remove-Item -Force
-foreach ($f in 'version.txt', 'SakinaTV-Screensaver.apk', 'SakinaTV.apk') {
+foreach ($f in 'version.txt', 'SakinaTV-Screensaver.apk', 'SakinaTV-Home.apk') {
     Say "Downloading $f..."
     Invoke-WebRequest -UseBasicParsing "$Release/apk-latest/$f" -OutFile (Join-Path $dir $f)
 }
@@ -101,7 +101,7 @@ function Install-OnTv($file) {
     $out | Where-Object { $_ -notmatch 'SAKINATV-END' } | Out-Host
     if (-not ($out -match '^Success')) { throw "$name did not install. Nothing was removed from the TV." }
 }
-foreach ($f in 'SakinaTV-Screensaver.apk', 'SakinaTV.apk') { Install-OnTv (Join-Path $dir $f) }
+foreach ($f in 'SakinaTV-Screensaver.apk', 'SakinaTV-Home.apk') { Install-OnTv (Join-Path $dir $f) }
 
 # 6. optional: Xiaomi's Mi Home (32-bit ARM TVs)
 if (-not $MiHome) { $ans = Read-Host "Also install Xiaomi's Mi Home app (smart home devices)? (y/N)"; $MiHome = $ans -match '^[yY]' }
