@@ -4,6 +4,8 @@
 
 An Arabic home screen and screensaver for Android TV / Google TV. This repository holds only the install files; the TVs get their updates from it.
 
+<p align="center"><img src="https://img.shields.io/badge/Downloader_code-7778643-f57c00?style=for-the-badge" alt="Downloader code 7778643" height="40"></p>
+
 <p align="center"><a href="#التثبيت">العربية</a> · <a href="#installing">English</a></p>
 
 ---
@@ -31,9 +33,9 @@ An Arabic home screen and screensaver for Android TV / Google TV. This repositor
    تأكد أنه التطبيق الصحيح: **أيقونة برتقالية عليها حرف D أبيض وسهم للأسفل**، والمطوّر **AFTVnews.com**. في المتجر تطبيقات أخرى باسم «Downloader» فلا تثبّتها.
    <br clear="right">
 2. افتح Downloader، واسمح له بتثبيت التطبيقات إن سألك (أو من **الإعدادات ← التطبيقات ← وصول خاص ← تثبيت تطبيقات غير معروفة ← Downloader**).
-3. اكتب في خانة العنوان:
-   `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`
-   ثم **Go**، وبعد التنزيل اختر **تثبيت** (وإن ظهر تحذير Play Protect اختر **التثبيت على أي حال**).
+3. اكتب في خانة العنوان الرمز **7778643** ثم **Go**
+   (أو الرابط كاملًا: `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`)،
+   وبعد التنزيل اختر **تثبيت** (وإن ظهر تحذير Play Protect اختر **التثبيت على أي حال**).
 4. افتح **«إعداد SakinaTV»** من قائمة تطبيقات التلفزيون، واختر **«جهّز التلفزيون»**، ثم **سماح** عندما يُطلب.
    يثبّت الإعداد بقية SakinaTV (الإعدادات وشاشة التوقف) ويجعله الشاشة الرئيسية. قد يعيد التلفزيون تشغيله، فاتركه حتى يكمل.
 
@@ -108,9 +110,9 @@ Turn **USB debugging** off again when the install is finished.
    Make sure it is the right app: an **orange icon with a white D and a down arrow**, developer **AFTVnews.com**. Other apps in the store are also called "Downloader"; do not install those.
    <br clear="left">
 2. Open Downloader and let it install apps if it asks (or **Settings → Apps → Special app access → Install unknown apps → Downloader**).
-3. Type this in its address box:
-   `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`
-   then **Go**, and **Install** when it has downloaded (if Play Protect warns, choose **Install anyway**).
+3. Type the code **7778643** in its address box, then **Go**
+   (or the full address: `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`),
+   and **Install** when it has downloaded (if Play Protect warns, choose **Install anyway**).
 4. Open **"SakinaTV Setup"** («إعداد SakinaTV») from the TV's apps, choose **"Set Up TV"** («جهّز التلفزيون») and **Allow** when asked.
    The setup installs the rest of SakinaTV (settings and screensaver) and makes it the home screen. The TV may restart; let it finish.
 
