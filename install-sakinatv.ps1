@@ -119,7 +119,7 @@ if ($MiHome) {
 }
 
 # 7. finish on the TV
-& $adb -s $Tv shell am start -n sa.urtv.home/.setup.SetupActivity | Out-Null
+& $adb -s $Tv shell am start -n sa.sakinatv.home/.setup.SetupActivity | Out-Null
 Write-Host ""
 Say "Done. On the TV, 'SakinaTV Setup' is open: choose 'Set Up TV' (جهّز التلفزيون) and Allow when asked."
 Say "It makes SakinaTV the home screen and sets up the screensaver. Afterwards, turn USB debugging off in Developer options."
