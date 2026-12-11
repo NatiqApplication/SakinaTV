@@ -65,13 +65,43 @@ foreach ($f in 'version.txt', 'urtv-screensaver.apk', 'urtv-home.apk') {
 }
 Say ("SakinaTV version " + (Get-Content (Join-Path $dir 'version.txt') -Raw).Trim())
 
-# 5. install (the settings app first, then the home screen); an installed copy is updated in place
-foreach ($f in 'urtv-screensaver.apk', 'urtv-home.apk') {
-    Say "Installing $f... (if the TV asks, choose Install / Install anyway)"
-    $out = & $adb -s $Tv install -r (Join-Path $dir $f) 2>&1
-    $out | Out-Host
-    if (-not ($out -match '^Success')) { throw "$f did not install. Nothing was removed from the TV." }
+# 5. install (the settings app first, then the home screen); an installed copy is updated in place.
+# Each file is copied to the TV first and checked, then the TV installs it by itself (detached), so a Wi-Fi drop cannot cut an install in half.
+function Wait-Tv {
+    for ($i = 0; $i -lt 40; $i++) {
+        if ((& $adb -s $Tv get-state 2>$null) -match 'device') { return $true }
+        & $adb disconnect $Tv 2>$null | Out-Null
+        & $adb connect $Tv 2>$null | Out-Null
+        Start-Sleep -Seconds 3
+    }
+    return $false
 }
+function Install-OnTv($file) {
+    $name = Split-Path $file -Leaf
+    $remote = "/data/local/tmp/$name"; $log = "/data/local/tmp/sakinatv-install.log"
+    $want = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+    $copied = $false
+    for ($try = 1; $try -le 3 -and -not $copied; $try++) {
+        if (-not (Wait-Tv)) { throw "The TV is not answering (off or off Wi-Fi?). Nothing was removed." }
+        Say "Copying $name to the TV..."
+        & $adb -s $Tv push $file $remote 2>&1 | Out-Null
+        $copied = (((& $adb -s $Tv shell sha256sum $remote 2>$null) -split '\s+')[0] -eq $want)
+    }
+    if (-not $copied) { throw "$name could not be copied to the TV. Nothing was removed." }
+    Say "Installing $name... (if the TV asks, choose Install / Install anyway)"
+    & $adb -s $Tv shell "rm -f $log; setsid nohup sh -c 'pm install -r $remote > $log 2>&1; rm -f $remote; echo SAKINATV-END >> $log' > /dev/null 2>&1 < /dev/null &" 2>$null | Out-Null
+    $out = @()
+    for ($i = 0; $i -lt 90; $i++) {
+        Start-Sleep -Seconds 2
+        if (-not (Wait-Tv)) { throw "The TV stopped answering during the install. Turn it on and run this again (it is safe to repeat)." }
+        $out = @(& $adb -s $Tv shell cat $log 2>$null)
+        if ($out -match 'SAKINATV-END') { break }
+    }
+    & $adb -s $Tv shell rm -f $log $remote 2>$null | Out-Null
+    $out | Where-Object { $_ -notmatch 'SAKINATV-END' } | Out-Host
+    if (-not ($out -match '^Success')) { throw "$name did not install. Nothing was removed from the TV." }
+}
+foreach ($f in 'urtv-screensaver.apk', 'urtv-home.apk') { Install-OnTv (Join-Path $dir $f) }
 
 # 6. optional: Xiaomi's Mi Home (32-bit ARM TVs)
 if (-not $MiHome) { $ans = Read-Host "Also install Xiaomi's Mi Home app (smart home devices)? (y/N)"; $MiHome = $ans -match '^[yY]' }
