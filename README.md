@@ -35,9 +35,13 @@ An Arabic home screen and screensaver for Android TV / Google TV. This repositor
 2. افتح Downloader، واسمح له بتثبيت التطبيقات إن سألك (أو من **الإعدادات ← التطبيقات ← وصول خاص ← تثبيت تطبيقات غير معروفة ← Downloader**).
 3. اكتب في خانة العنوان الرمز **7778643** ثم **Go**
    (أو الرابط كاملًا: `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`)،
-   وبعد التنزيل اختر **تثبيت** (وإن ظهر تحذير Play Protect اختر **التثبيت على أي حال**).
-4. افتح **«إعداد SakinaTV»** من قائمة تطبيقات التلفزيون، واختر **«جهّز التلفزيون»**، ثم **سماح** عندما يُطلب.
-   يثبّت الإعداد بقية SakinaTV (الإعدادات وشاشة التوقف) ويجعله الشاشة الرئيسية. قد يعيد التلفزيون تشغيله، فاتركه حتى يكمل.
+   وبعد التنزيل اختر **تثبيت**. هذا تطبيق صغير اسمه **«تثبيت SakinaTV»**.
+4. افتح **«تثبيت SakinaTV»** واضغط **«ثبّت SakinaTV»**. عندما يسألك التلفزيون **«السماح بتصحيح USB؟»** اختر **السماح دائمًا** ثم **سماح**.
+   ينزّل SakinaTV (الشاشة الرئيسية، والإعدادات وشاشة التوقف) ويثبّته عن طريق التلفزيون نفسه.
+   (لماذا تطبيق صغير؟ يمنع Play Protect تثبيت SakinaTV مباشرة من Downloader لأن فيه خدمة «إمكانية الوصول» التي يعمل بها قفل التطبيقات ووقت الشاشة وإطفاء الشاشة.)
+5. تفتح بعدها **«إعداد SakinaTV»**: اختر **«جهّز التلفزيون»**، ثم **سماح** عندما يُطلب.
+   يجعل SakinaTV الشاشة الرئيسية ويضبط شاشة التوقف. قد يعيد التلفزيون تشغيله، فاتركه حتى يكمل.
+   بعدها تستطيع حذف «تثبيت SakinaTV» إن شئت.
 
 ### ② من كمبيوتر ويندوز (مثبّت بنقرة)
 
@@ -57,9 +61,9 @@ An Arabic home screen and screensaver for Android TV / Google TV. This repositor
    pkg install android-tools wget
    adb connect <عنوان التلفزيون>:5555
    wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Screensaver.apk
-   wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk
+   wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Home.apk
    adb install -r SakinaTV-Screensaver.apk
-   adb install -r SakinaTV.apk
+   adb install -r SakinaTV-Home.apk
    adb shell am start -n sa.urtv.home/.setup.SetupActivity
    ```
    عنوان التلفزيون في **الإعدادات ← الشبكة والإنترنت ← شبكتك**.
@@ -112,9 +116,13 @@ Turn **USB debugging** off again when the install is finished.
 2. Open Downloader and let it install apps if it asks (or **Settings → Apps → Special app access → Install unknown apps → Downloader**).
 3. Type the code **7778643** in its address box, then **Go**
    (or the full address: `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk`),
-   and **Install** when it has downloaded (if Play Protect warns, choose **Install anyway**).
-4. Open **"SakinaTV Setup"** («إعداد SakinaTV») from the TV's apps, choose **"Set Up TV"** («جهّز التلفزيون») and **Allow** when asked.
-   The setup installs the rest of SakinaTV (settings and screensaver) and makes it the home screen. The TV may restart; let it finish.
+   and **Install** when it has downloaded. This is a small app called **"Install SakinaTV"** («تثبيت SakinaTV»).
+4. Open **"Install SakinaTV"** and press **"Install SakinaTV"**. When the TV asks **"Allow USB debugging?"**, tick **Always allow** and choose **Allow**.
+   It downloads SakinaTV (the home screen, and the settings and screensaver) and installs it through the TV itself.
+   (Why a small app? Play Protect blocks installing SakinaTV straight from Downloader, because it has an accessibility service: that is what runs the app lock, screen time and screen-off.)
+5. **"SakinaTV Setup"** («إعداد SakinaTV») opens next: choose **"Set Up TV"** («جهّز التلفزيون») and **Allow** when asked.
+   It makes SakinaTV the home screen and sets up the screensaver. The TV may restart; let it finish.
+   You can uninstall "Install SakinaTV" afterwards if you like.
 
 ### ② A Windows computer (one-click installer)
 
@@ -134,9 +142,9 @@ The computer and the TV must be on the same Wi-Fi.
    pkg install android-tools wget
    adb connect <TV address>:5555
    wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Screensaver.apk
-   wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV.apk
+   wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Home.apk
    adb install -r SakinaTV-Screensaver.apk
-   adb install -r SakinaTV.apk
+   adb install -r SakinaTV-Home.apk
    adb shell am start -n sa.urtv.home/.setup.SetupActivity
    ```
    The TV's address is in **Settings → Network & Internet → your Wi-Fi**.
