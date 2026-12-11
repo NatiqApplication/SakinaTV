@@ -58,7 +58,7 @@ Otherwise tell them to get Mi Home from the Play Store.
 ## 7. Finish on the TV
 
 ```
-adb -s <TV> shell am start -n sa.urtv.home/.setup.SetupActivity
+adb -s <TV> shell am start -n sa.sakinatv.home/.setup.SetupActivity
 ```
 Tell the person: on the TV, choose **«جهّز التلفزيون»** (Set Up TV) and **Allow** when asked. SakinaTV makes itself the home screen and sets up the screensaver; the TV may restart. When it says it is done, they turn **USB debugging** off again in Developer options.
 
