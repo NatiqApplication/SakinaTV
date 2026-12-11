@@ -24,7 +24,12 @@ An Arabic home screen and screensaver for Android TV / Google TV. This repositor
 
 ### ① من التلفزيون وحده (دون كمبيوتر أو جوال)
 
-1. افتح **متجر Play** على التلفزيون وثبّت تطبيق **Downloader** (من AFTVnews).
+1. افتح **متجر Play** على التلفزيون وثبّت تطبيق **Downloader** ([صفحته في المتجر](https://play.google.com/store/apps/details?id=com.esaba.downloader)).
+
+   <img src="img/downloader-icon.png" alt="أيقونة تطبيق Downloader: حرف D أبيض بسهم للأسفل على خلفية برتقالية" width="72" align="right">
+
+   تأكد أنه التطبيق الصحيح: **أيقونة برتقالية عليها حرف D أبيض وسهم للأسفل**، والمطوّر **AFTVnews.com**. في المتجر تطبيقات أخرى باسم «Downloader» فلا تثبّتها.
+   <br clear="right">
 2. افتح Downloader، واسمح له بتثبيت التطبيقات إن سألك (أو من **الإعدادات ← التطبيقات ← وصول خاص ← تثبيت تطبيقات غير معروفة ← Downloader**).
 3. اكتب في خانة العنوان:
    `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/urtv-home.apk`
@@ -96,7 +101,12 @@ Turn **USB debugging** off again when the install is finished.
 
 ### ① The TV alone (no computer, no phone)
 
-1. On the TV, open the **Play Store** and install **Downloader** (by AFTVnews).
+1. On the TV, open the **Play Store** and install **Downloader** ([its store page](https://play.google.com/store/apps/details?id=com.esaba.downloader)).
+
+   <img src="img/downloader-icon.png" alt="Downloader app icon: a white D with a down arrow on orange" width="72" align="left">
+
+   Make sure it is the right app: an **orange icon with a white D and a down arrow**, developer **AFTVnews.com**. Other apps in the store are also called "Downloader"; do not install those.
+   <br clear="left">
 2. Open Downloader and let it install apps if it asks (or **Settings → Apps → Special app access → Install unknown apps → Downloader**).
 3. Type this in its address box:
    `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/urtv-home.apk`
@@ -152,4 +162,4 @@ You never need any of these ways again. SakinaTV looks for a newer version every
 
 ---
 
-Mi Home for TV belongs to Xiaomi; it is offered here unchanged (version 2.8.0.2) for convenience.
+Mi Home for TV belongs to Xiaomi; it is offered here unchanged (version 2.8.0.2) for convenience. The Downloader icon belongs to AFTVnews and is shown only so you can recognise the app.
