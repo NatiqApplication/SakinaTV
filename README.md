@@ -4,6 +4,10 @@
 
 An Arabic home screen and screensaver for Android TV / Google TV. This repository holds only the install files; the TVs get their updates from it.
 
+<p dir="rtl">SakinaTV مبني في الأصل على فكرة <a href="https://github.com/tshi-dev/UrTV">UrTV</a>، وأُعيد بناؤه من منظور الأسرة.</p>
+
+SakinaTV is originally built on the idea of [UrTV](https://github.com/tshi-dev/UrTV), reworked from a family's perspective.
+
 <p align="center"><img src="https://img.shields.io/badge/Downloader_code-7778643-f57c00?style=for-the-badge" alt="Downloader code 7778643" height="40"></p>
 
 <p align="center"><a href="#التثبيت">العربية</a> · <a href="#installing">English</a></p>
@@ -64,7 +68,7 @@ An Arabic home screen and screensaver for Android TV / Google TV. This repositor
    wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Home.apk
    adb install -r SakinaTV-Screensaver.apk
    adb install -r SakinaTV-Home.apk
-   adb shell am start -n sa.urtv.home/.setup.SetupActivity
+   adb shell am start -n sa.sakinatv.home/.setup.SetupActivity
    ```
    عنوان التلفزيون في **الإعدادات ← الشبكة والإنترنت ← شبكتك**.
 3. على التلفزيون اختر **«جهّز التلفزيون»** ثم **سماح**.
@@ -145,7 +149,7 @@ The computer and the TV must be on the same Wi-Fi.
    wget https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/SakinaTV-Home.apk
    adb install -r SakinaTV-Screensaver.apk
    adb install -r SakinaTV-Home.apk
-   adb shell am start -n sa.urtv.home/.setup.SetupActivity
+   adb shell am start -n sa.sakinatv.home/.setup.SetupActivity
    ```
    The TV's address is in **Settings → Network & Internet → your Wi-Fi**.
 3. On the TV, choose **"Set Up TV"** and **Allow**.
