@@ -5,7 +5,7 @@ You are an AI coding agent (Claude Code, Codex or similar) on a computer that is
 ## Rules
 
 - **Never uninstall, disable or clear anything on the TV**, and never change its Wi-Fi, network or account settings.
-- Install only these files from `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/`: `SakinaTV.apk`, `SakinaTV-Screensaver.apk` (and `version.txt`). Optionally Xiaomi's Mi Home from the `mi-home-2.8.0.2` release (step 6).
+- Install only these files from `https://github.com/NatiqApplication/SakinaTV/releases/download/apk-latest/`: `SakinaTV-Home.apk`, `SakinaTV-Screensaver.apk` (and `version.txt`). Optionally Xiaomi's Mi Home from the `mi-home-2.8.0.2` release (step 6).
 - Do not put the TV's address, the person's name or anything private into files, commits or messages to other services.
 - If a step fails, stop and say what happened. Do not try workarounds that change the TV's security settings.
 
@@ -32,13 +32,13 @@ Tell the person to choose **Allow** (tick **Always allow**) when the TV asks "Al
 
 ## 4. Download
 
-Download `version.txt`, `SakinaTV-Screensaver.apk` and `SakinaTV.apk` from the apk-latest release into a new empty temporary folder. Tell the person the version number in `version.txt`.
+Download `version.txt`, `SakinaTV-Screensaver.apk` and `SakinaTV-Home.apk` from the apk-latest release into a new empty temporary folder. Tell the person the version number in `version.txt`.
 
 ## 5. Install
 
 ```
 adb -s <TV> install -r SakinaTV-Screensaver.apk
-adb -s <TV> install -r SakinaTV.apk
+adb -s <TV> install -r SakinaTV-Home.apk
 ```
 Each must print `Success`. If the TV asks (Play Protect), the person chooses **Install anyway**. If one fails, stop: nothing was removed.
 
